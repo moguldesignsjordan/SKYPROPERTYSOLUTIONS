@@ -5,8 +5,9 @@ export const company = {
   phone: '313-350-4077',
   phoneHref: 'tel:3133504077',
   smsHref: 'sms:3133504077',
-  // TODO: replace with the client's real address once the domain/email is live.
-  email: 'info@hisdomainname.com',
+  // Set VITE_CONTACT_EMAIL in .env (and in the Vercel project settings) once the
+  // client's domain is live. The placeholder below is only a fallback.
+  email: import.meta.env.VITE_CONTACT_EMAIL || 'info@hisdomainname.com',
   areaServed: 'Metro Detroit, Michigan',
   tagline: 'Residential & Commercial Remodeling Done Right',
 };
