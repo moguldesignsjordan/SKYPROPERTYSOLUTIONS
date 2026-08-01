@@ -5,9 +5,8 @@ export const company = {
   phone: '313-350-4077',
   phoneHref: 'tel:3133504077',
   smsHref: 'sms:3133504077',
-  // Set VITE_CONTACT_EMAIL in .env (and in the Vercel project settings) once the
-  // client's domain is live. The placeholder below is only a fallback.
-  email: import.meta.env.VITE_CONTACT_EMAIL || 'info@hisdomainname.com',
+  // Override with VITE_CONTACT_EMAIL if the address ever changes.
+  email: import.meta.env.VITE_CONTACT_EMAIL || 'info@skypropertysolutionsinc.com',
   areaServed: 'Metro Detroit, Michigan',
   tagline: 'Residential & Commercial Remodeling Done Right',
 };
