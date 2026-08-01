@@ -1,5 +1,182 @@
 @import "tailwindcss";
 
+/* Semantic color tokens. Every component uses these names, so a theme swap is
+   just a change of the underlying values below. */
+@theme {
+  --color-bg: var(--c-bg);
+  --color-bg2: var(--c-bg2);
+  --color-elev: var(--c-elev);
+  --color-fg: var(--c-fg);
+  --color-fg2: var(--c-fg2);
+  --color-fg3: var(--c-fg3);
+  --color-line: var(--c-line);
+
+  --color-accent-400: #3b82f6;
+  --color-accent-500: #2563eb;
+  --color-accent-600: #1d4ed8;
+  --color-cyan-glow: #0891b2;
+
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Light is the base. */
+:root {
+  --c-bg: #ffffff;
+  --c-bg2: #f4f6f9;
+  --c-elev: #ffffff;
+  --c-fg: #0b1120;
+  --c-fg2: #4a5568;
+  --c-fg3: #8a94a6;
+  --c-line: #e2e6ec;
+
+  --glass: rgb(11 17 32 / 0.03);
+  --glass-line: rgb(11 17 32 / 0.09);
+  --scrim: 255 255 255;
+  color-scheme: light;
+}
+
+/* Dark values, applied by the explicit toggle. */
+:root[data-theme="dark"] {
+  --c-bg: #06090f;
+  --c-bg2: #0b1120;
+  --c-elev: #121a2b;
+  --c-fg: #ffffff;
+  --c-fg2: #9aa5b8;
+  --c-fg3: #6b7688;
+  --c-line: rgb(255 255 255 / 0.11);
+
+  --glass: rgb(255 255 255 / 0.04);
+  --glass-line: rgb(255 255 255 / 0.09);
+  --scrim: 6 9 15;
+  color-scheme: dark;
+
+  --color-accent-400: #60a5fa;
+  --color-accent-500: #3b82f6;
+  --color-accent-600: #2563eb;
+  --color-cyan-glow: #22d3ee;
+}
+
+/* Follow the OS unless the visitor has explicitly picked a theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c-bg: #06090f;
+    --c-bg2: #0b1120;
+    --c-elev: #121a2b;
+    --c-fg: #ffffff;
+    --c-fg2: #9aa5b8;
+    --c-fg3: #6b7688;
+    --c-line: rgb(255 255 255 / 0.11);
+
+    --glass: rgb(255 255 255 / 0.04);
+    --glass-line: rgb(255 255 255 / 0.09);
+    --scrim: 6 9 15;
+    color-scheme: dark;
+
+    --color-accent-400: #60a5fa;
+    --color-accent-500: #3b82f6;
+    --color-accent-600: #2563eb;
+    --color-cyan-glow: #22d3ee;
+  }
+}
+
 html {
   scroll-behavior: smooth;
+  background-color: var(--c-bg);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--c-bg);
+  color: var(--c-fg);
+}
+
+/* Fluid display type so headings scale with the viewport instead of stepping. */
+.display-1 {
+  font-size: clamp(2.5rem, 7.5vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.display-2 {
+  font-size: clamp(1.9rem, 4.5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Elevated glass surface used by cards, chips and the nav. */
+.surface {
+  background-color: var(--glass);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(12px);
+}
+
+/* Scrim over hero photography, tinted to whichever theme is active. */
+.scrim-side {
+  background-image: linear-gradient(
+    to right,
+    rgb(var(--scrim) / 0.97),
+    rgb(var(--scrim) / 0.82) 45%,
+    rgb(var(--scrim) / 0.4)
+  );
+}
+
+.scrim-bottom {
+  background-image: linear-gradient(
+    to top,
+    rgb(var(--scrim) / 0.98),
+    transparent 45%,
+    rgb(var(--scrim) / 0.7)
+  );
+}
+
+.text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-accent-400),
+    var(--color-cyan-glow)
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+/* Visible focus for keyboard users in both themes. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.18) translate3d(0, -1.5%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 22s var(--ease-out-soft) alternate infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns {
+    animation: none;
+  }
 }
